@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumline ApS</title>
+<script>
+  /* Language before paint: the visitor's own choice if saved, else Danish for Danish browsers and English for the rest. */
+  (function () {
+    var saved = null; try { saved = localStorage.getItem("sumline-lang"); } catch (e) {}
+    var lang = saved === "da" || saved === "en" ? saved : ((navigator.languages || [navigator.language || ""]).some(function (l) { return /^(da|kl|fo)\b/i.test(l); }) ? "da" : "en");
+    document.documentElement.lang = lang;
+    document.documentElement.className = "lang-" + lang;
+  })();
+</script>
 <meta name="description" content="Sumline er et dansk forretningssystem til små virksomheder: bogføring, fakturaer, moms og løn i ét, med det, den enkelte branche har brug for. Sumline ApS, Tikøb.">
 <meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08121e" media="(prefers-color-scheme: dark)">
@@ -44,14 +53,23 @@
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
   dt { color: var(--muted); }
   dd { margin: 0; }
-  @media (max-width: 480px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 10px; } }
+  @media (max-width: 480px) { body { padding-top: 72px; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 10px; } }
   a { color: var(--link); text-decoration: none; font-weight: 600; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
   a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; border-radius: 3px; }
+  .lang-da [lang="en"], .lang-en [lang="da"] { display: none; }
+  .switch { position: absolute; top: 20px; right: max(20px, env(safe-area-inset-right)); display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .switch button { font: 600 0.8rem/1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: 0.06em; padding: 7px 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+  .switch button:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
   footer { max-width: 680px; margin: 56px auto 0; font-size: 0.85rem; color: var(--muted); }
 </style>
 </head>
 <body>
+<nav class="switch" aria-label="Sprog / Language">
+  <button type="button" data-lang="da" title="Dansk">DA</button>
+  <button type="button" data-lang="en" title="English">EN</button>
+</nav>
 <main>
   <header>
     <h1 style="margin:0">
@@ -60,36 +78,52 @@
         <img src="/assets/sumline.svg" alt="Sumline" width="260" height="68">
       </picture>
     </h1>
-    <p class="tagline">To streger under facit. Sumline gør det let og enkelt at drive virksomhed i din branche.</p>
+    <p class="tagline"><span lang="da">To streger under facit. Sumline gør det let og enkelt at drive virksomhed i din branche.</span><span lang="en">Two lines under the total. Sumline makes running a business in your trade easy and simple.</span></p>
   </header>
 
   <section aria-labelledby="what">
-    <h2 id="what">Det vil Sumline tilbyde</h2>
+    <h2 id="what"><span lang="da">Det vil Sumline tilbyde</span><span lang="en">What Sumline will offer</span></h2>
     <div class="sum" aria-hidden="true"><i></i><i></i></div>
-    <p>Sumline bliver et dansk forretningssystem til små virksomheder. Bogføring, fakturaer, moms og løn samles ét sted,
-      og oven på det får hver branche det, den har brug for i hverdagen. De første er frisører og saloner.</p>
+    <p><span lang="da">Sumline bliver et dansk forretningssystem til små virksomheder. Bogføring, fakturaer, moms og løn samles ét sted, og oven på det får hver branche det, den har brug for i hverdagen. De første er frisører og saloner.</span><span lang="en">Sumline will be a Danish business system for small companies. Bookkeeping, invoices, VAT and payroll in one place, and on top of that each trade gets what it needs day to day. Hairdressers and salons come first.</span></p>
     <ul class="offer">
-      <li><b>Bogføring efter bogføringsloven</b><span class="muted">Standardkontoplanen, bilag gemt sikkert i fem år, låste perioder og en revisor, der kan læse med.</span></li>
-      <li><b>Fakturaer, moms og løn</b><span class="muted">Fakturaer og tilbud, momsangivelsen og lønsedler, hvor hvert regnestykke kan følges.</span></li>
-      <li><b>Branchens egne værktøjer</b><span class="muted">For eksempel online booking, kalender og kasse til saloner. Virksomheden betaler kun for det, den bruger.</span></li>
-      <li><b>Dansk og i EU</b><span class="muted">Udviklet i Danmark, på dansk, med data opbevaret i EU.</span></li>
+      <li><b><span lang="da">Bogføring efter bogføringsloven</span><span lang="en">Bookkeeping under the Danish Bookkeeping Act</span></b><span class="muted"><span lang="da">Standardkontoplanen, bilag gemt sikkert i fem år, låste perioder og en revisor, der kan læse med.</span><span lang="en">The standard chart of accounts, vouchers kept safely for five years, locked periods and an accountant who can read along.</span></span></li>
+      <li><b><span lang="da">Fakturaer, moms og løn</span><span lang="en">Invoices, VAT and payroll</span></b><span class="muted"><span lang="da">Fakturaer og tilbud, momsangivelsen og lønsedler, hvor hvert regnestykke kan følges.</span><span lang="en">Invoices and quotes, the VAT return and payslips, with every calculation easy to follow.</span></span></li>
+      <li><b><span lang="da">Branchens egne værktøjer</span><span lang="en">Tools for each trade</span></b><span class="muted"><span lang="da">For eksempel online booking, kalender og kasse til saloner. Virksomheden betaler kun for det, den bruger.</span><span lang="en">For example online booking, a calendar and a till for salons. A business pays only for what it uses.</span></span></li>
+      <li><b><span lang="da">Dansk og i EU</span><span lang="en">Danish, and in the EU</span></b><span class="muted"><span lang="da">Udviklet i Danmark, på dansk, med data opbevaret i EU.</span><span lang="en">Made in Denmark, in Danish, with data kept in the EU.</span></span></li>
     </ul>
-    <p class="muted" style="margin-top:20px">Sumline er under udvikling og endnu ikke til salg.</p>
+    <p class="muted" style="margin-top:20px"><span lang="da">Sumline er under udvikling og endnu ikke til salg.</span><span lang="en">Sumline is in development and not yet for sale.</span></p>
   </section>
 
   <section aria-labelledby="company">
-    <h2 id="company">Virksomheden</h2>
+    <h2 id="company"><span lang="da">Virksomheden</span><span lang="en">The company</span></h2>
     <div class="sum" aria-hidden="true"><i></i><i></i></div>
     <div class="card">
       <dl>
-        <dt>Navn</dt><dd>Sumline ApS</dd>
-        <dt>Adresse</dt><dd>Hornbækvej 489<br>3080 Tikøb</dd>
-        <dt>CVR-nr.</dt><dd>Under registrering</dd>
-        <dt>E-mail</dt><dd><a href="mailto:info@sumline.eu">info@sumline.eu</a></dd>
+        <dt><span lang="da">Navn</span><span lang="en">Name</span></dt><dd>Sumline ApS</dd>
+        <dt><span lang="da">Adresse</span><span lang="en">Address</span></dt><dd>Hornbækvej 489<br>3080 Tikøb<span lang="en"><br>Denmark</span></dd>
+        <dt><span lang="da">CVR-nr.</span><span lang="en">CVR no.</span></dt><dd><span lang="da">Under registrering</span><span lang="en">Being registered</span></dd>
+        <dt><span lang="da">E-mail</span><span lang="en">Email</span></dt><dd><a href="mailto:info@sumline.eu">info@sumline.eu</a></dd>
       </dl>
     </div>
   </section>
 </main>
 <footer>&copy; 2026 Sumline ApS</footer>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll(".switch button");
+    function show(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.className = "lang-" + lang;
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("sumline-lang", b.dataset.lang); } catch (e) {}
+        show(b.dataset.lang);
+      });
+    });
+    show(document.documentElement.lang);
+  })();
+</script>
 </body>
 </html>
