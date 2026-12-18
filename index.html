@@ -49,11 +49,7 @@
   ul.offer li { display: grid; gap: 2px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   ul.offer li:last-child { border-bottom: 0; padding-bottom: 0; }
   ul.offer b { font-weight: 600; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
-  dt { color: var(--muted); }
-  dd { margin: 0; }
-  @media (max-width: 480px) { body { padding-top: 72px; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 10px; } }
+  @media (max-width: 480px) { body { padding-top: 72px; } footer .dot { display: none; } footer p span.part { display: block; } }
   a { color: var(--link); text-decoration: none; font-weight: 600; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
   a:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; border-radius: 3px; }
@@ -62,7 +58,10 @@
   .switch button { font: 600 0.8rem/1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: 0.06em; padding: 7px 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
   .switch button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
   .switch button:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
-  footer { max-width: 680px; margin: 56px auto 0; font-size: 0.85rem; color: var(--muted); }
+  footer { max-width: 680px; margin: 64px auto 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+  footer p { margin: 0; line-height: 1.8; }
+  footer b { font-weight: 600; color: var(--ink); }
+  footer .dot { margin: 0 0.6em; color: var(--line); }
 </style>
 </head>
 <body>
@@ -93,21 +92,10 @@
     </ul>
     <p class="muted" style="margin-top:20px"><span lang="da">Sumline er under udvikling og endnu ikke til salg.</span><span lang="en">Sumline is in development and not yet for sale.</span></p>
   </section>
-
-  <section aria-labelledby="company">
-    <h2 id="company"><span lang="da">Virksomheden</span><span lang="en">The company</span></h2>
-    <div class="sum" aria-hidden="true"><i></i><i></i></div>
-    <div class="card">
-      <dl>
-        <dt><span lang="da">Navn</span><span lang="en">Name</span></dt><dd>Sumline ApS</dd>
-        <dt><span lang="da">Adresse</span><span lang="en">Address</span></dt><dd>Hornbækvej 489<br>3080 Tikøb<span lang="en"><br>Denmark</span></dd>
-        <dt><span lang="da">CVR-nr.</span><span lang="en">CVR no.</span></dt><dd>47017890</dd>
-        <dt><span lang="da">E-mail</span><span lang="en">Email</span></dt><dd><a href="mailto:info@sumline.eu">info@sumline.eu</a></dd>
-      </dl>
-    </div>
-  </section>
 </main>
-<footer>&copy; 2026 Sumline ApS</footer>
+<footer>
+  <p><span class="part"><b>Sumline ApS</b></span><span class="dot" aria-hidden="true">·</span><span class="part">Hornbækvej 489, 3080 Tikøb<span lang="en">, Denmark</span></span><span class="dot" aria-hidden="true">·</span><span class="part"><span lang="da">CVR-nr.</span><span lang="en">CVR no.</span>&nbsp;47017890</span><span class="dot" aria-hidden="true">·</span><span class="part"><a href="mailto:info@sumline.eu">info@sumline.eu</a></span></p>
+</footer>
 <script>
   (function () {
     var buttons = document.querySelectorAll(".switch button");
